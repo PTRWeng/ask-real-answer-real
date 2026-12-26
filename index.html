@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Real, Answer Real</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#12344d;--navy2:#1b4965;--blue:#33b0fb;--blue2:#1683c4;--line:#c9d3dc}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#e9eef3;color:#22303c;font-family:Prompt,system-ui,sans-serif;font-weight:300}
+.card{display:grid;grid-template-columns:40% 60%;width:100%;max-width:920px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px #12344d33}
+aside{position:relative;background:var(--navy);color:#fff;min-height:620px}
+aside svg{position:absolute;inset:0;width:100%;height:100%}
+.side{display:none}
+.brand{position:relative;padding:44px 32px}
+h1{margin:0;font-weight:800;font-size:2.7rem;line-height:1.1}
+h1 span{color:var(--blue)}
+.brand p{max-width:230px;margin-top:20px}
+section{padding:40px 44px;min-width:0}
+h2{margin:0;text-align:center;color:var(--blue2);font-weight:600;font-size:1.7rem}
+.sub{text-align:center;margin:4px 0 22px;font-size:.9rem}
+.steps{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 12px;font-size:.78rem;color:#7b8a97}
+.steps li{flex:1;text-align:center;border-top:4px solid #e1e8ee;padding-top:6px}
+.steps li.on{border-color:var(--blue);color:var(--navy);font-weight:600}
+label{display:block;margin-top:16px;font-weight:400;font-size:.88rem}
+input,select{width:100%;padding:8px 2px;font:inherit;font-size:1rem;border:0;border-bottom:1.5px solid var(--line);border-radius:0;background:transparent;color:inherit}
+input:focus,select:focus{outline:0;border-bottom-color:var(--blue);box-shadow:0 2px 0 var(--blue)}
+input[type=file]{font-size:.85rem}
+input[type=checkbox]{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:var(--blue2)}
+.check{display:flex;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.row{display:flex;gap:12px}.row select{width:90px}
+.hint{font-size:.8rem;color:#687784;margin:6px 0 0}
+.box{background:#f3f7fa;border-radius:12px;padding:12px 16px;font-size:.82rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:.9rem;margin:16px 0}
+dt{color:#687784}dd{margin:0;font-weight:400;overflow-wrap:anywhere}
+.actions{display:flex;gap:12px;margin-top:24px}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:10px;padding:12px 18px;color:#fff;background:linear-gradient(90deg,var(--blue),#219be4);box-shadow:0 6px 14px #219be455;flex:1}
+button:disabled{opacity:.5;cursor:wait}
+button.ghost{flex:0 0 auto;background:#fff;color:var(--blue2);box-shadow:inset 0 0 0 1.5px var(--line)}
+button.link{flex:none;background:none;box-shadow:none;color:var(--blue2);padding:4px;text-decoration:underline}
+.foot{text-align:center;margin-top:18px;font-size:.85rem}
+.msg{margin-top:12px;white-space:pre-line;font-size:.9rem;text-align:center}.err{color:#c0262d}
+.code{font:600 1.7rem ui-monospace,monospace;letter-spacing:3px;background:#eaf6fe;border:2px dashed var(--blue);border-radius:12px;padding:16px;text-align:center;overflow-wrap:anywhere}
+a{color:var(--blue2)}
+@media(max-width:720px){
+ body{padding:0;place-items:start stretch;background:#fff}
+ .card{display:block;border-radius:0;box-shadow:none}
+ aside{min-height:190px}
+ aside svg{display:none}.side{display:block}
+ aside svg.side{display:block}
+ .brand{padding:28px 24px;text-align:center}
+ h1{font-size:2rem}.brand p{display:none}
+ section{padding:12px 24px 32px}
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <aside>
+    <svg class="wide" viewBox="0 0 400 620" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#1b4965" d="M190 0C380 130 200 330 290 620H400V0Z"/>
+      <path fill="#33b0fb" d="M265 0C440 170 245 350 345 620H400V0Z"/>
+      <path fill="#fff" d="M300 0C460 190 265 380 370 620H400V0Z"/>
+    </svg>
+    <svg class="side" viewBox="0 0 400 190" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#33b0fb" d="M0 150C130 90 250 200 400 120V190H0Z"/>
+      <path fill="#fff" d="M0 170C130 110 250 220 400 142V190H0Z"/>
+    </svg>
+    <div class="brand">
+      <h1>Ask Real,<br><span>Answer Real</span></h1>
+      <p>สมัครเป็นผู้ตอบแบบสอบถาม ตอบจริง ได้ค่าตอบแทนจริง</p>
+    </div>
+  </aside>
+  <section>
+  <div id="regView">
+    <h2>สมัครสมาชิก</h2>
+    <p class="sub">สำหรับผู้มีอายุ 18 ปีขึ้นไป</p>
+    <ol class="steps"><li class="on">ข้อมูลส่วนตัว</li><li>บัญชีรับเงิน</li><li>ยืนยัน</li></ol>
+    <form id="reg" novalidate>
+      <div class="step">
+        <div class="two">
+          <label>ชื่อ<input name="first_name" maxlength="60" autocomplete="given-name"></label>
+          <label>นามสกุล<input name="last_name" maxlength="60" autocomplete="family-name"></label>
+        </div>
+        <label>เบอร์โทร<input name="phone" inputmode="numeric" autocomplete="tel" placeholder="08xxxxxxxx"></label>
+        <label for="year">ปีเกิด</label>
+        <div class="row">
+          <select name="era" aria-label="รูปแบบปี"><option value="be">พ.ศ.</option><option value="ce">ค.ศ.</option></select>
+          <input id="year" name="year" inputmode="numeric" maxlength="4" placeholder="เช่น 2545">
+        </div>
+        <div class="two">
+          <label>จังหวัด<select name="province"></select></label>
+          <label>อาชีพ<select name="occupation">
+            <option value="">-- เลือก --</option>
+            <option>นักเรียน/นักศึกษา</option><option>พนักงานบริษัท</option><option>ข้าราชการ/รัฐวิสาหกิจ</option>
+            <option>ธุรกิจส่วนตัว/ฟรีแลนซ์</option><option>ว่างงาน/อื่นๆ</option>
+          </select></label>
+        </div>
+        <label id="otherBox" hidden>ระบุอาชีพ (ถ้ามี)<input name="occupation_other" maxlength="100"></label>
+      </div>
+      <div class="step" hidden>
+        <p class="box">กรอกอย่างน้อย 1 แบบ: พร้อมเพย์ หรือบัญชีธนาคาร</p>
+        <label>พร้อมเพย์ (เบอร์โทรเท่านั้น)<input name="promptpay_phone" inputmode="numeric" placeholder="08xxxxxxxx"></label>
+        <div class="two">
+          <label>ธนาคาร<select name="bank_name"></select></label>
+          <label>เลขบัญชี<input name="bank_account_no" inputmode="numeric"></label>
+        </div>
+        <label>รูป QR รับเงิน (ไม่บังคับ)<input type="file" name="qr" accept="image/jpeg,image/png"></label>
+        <p class="hint">JPG/PNG ไม่เกิน 2 MB และห้ามใช้ QR ที่ผูกกับเลขบัตรประชาชน</p>
+      </div>
+      <div class="step" hidden>
+        <dl id="summary"></dl>
+        <p class="box">เราเก็บข้อมูลข้างต้นเพื่อคัดเลือกผู้ตอบ ติดต่อ และจ่ายค่าตอบแทน โดยจะส่งชื่อและข้อมูลบัญชีรับเงินให้ผู้จ้างทำแบบสอบถามที่คุณเข้าร่วม เพื่อโอนเงินให้คุณ
+    คุณลบข้อมูลเองได้ทุกเมื่อ (รูป QR จะถูกลบภายใน 7 วัน) ติดต่อเราที่ LINE <a href="https://line.me/R/ti/p/@494dathj" target="_blank" rel="noopener">@494dathj</a></p>
+        <label class="check"><input type="checkbox" name="is_adult">ฉันอายุครบ 18 ปีแล้ว</label>
+        <label class="check"><input type="checkbox" name="consent">ฉันยินยอมให้เก็บและใช้ข้อมูลตามข้อความข้างต้น</label>
+      </div>
+      <div class="msg" id="regMsg" role="alert"></div>
+      <div class="actions">
+        <button type="button" class="ghost" id="back" hidden>ย้อนกลับ</button>
+        <button id="next">ถัดไป</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="done" hidden>
+    <h2>สมัครสำเร็จ 🎉</h2>
+    <p class="sub">เก็บรหัสลบข้อมูลนี้ไว้ (แสดงครั้งเดียว)<br>ใช้คู่กับเบอร์โทรเมื่อต้องการลบข้อมูล</p>
+    <div class="code" id="code"></div>
+    <div class="actions"><button type="button" id="copy">คัดลอกรหัส</button></div>
+    <div class="msg err" id="qrMsg"></div>
+  </div>
+
+  <div id="delView" hidden>
+    <h2>ลบข้อมูลของฉัน</h2>
+    <p class="sub">ลบแล้วกู้คืนไม่ได้</p>
+    <form id="del">
+      <label>เบอร์โทร<input name="phone" inputmode="numeric" required></label>
+      <label>รหัสลบข้อมูล<input name="code" required autocomplete="off"></label>
+      <div class="actions"><button>ลบข้อมูล</button></div>
+      <div class="msg" id="delMsg" role="status"></div>
+    </form>
+  </div>
+  <div class="foot"><button type="button" class="link" id="swap">ลบข้อมูลของฉัน</button></div>
+  </section>
+</div>
+
+<script>
+const URL_BASE = 'https://wsrajzrnyaqeyvoaqvzq.supabase.co';
+const KEY = 'sb_publishable_C570Ldk-rfI8GgSDIRpmbA_2X0rSwD8';
+const HEADERS = { apikey: KEY, Authorization: 'Bearer ' + KEY };
+
+const PROVINCES = 'กรุงเทพมหานคร กระบี่ กาญจนบุรี กาฬสินธุ์ กำแพงเพชร ขอนแก่น จันทบุรี ฉะเชิงเทรา ชลบุรี ชัยนาท ชัยภูมิ ชุมพร เชียงราย เชียงใหม่ ตรัง ตราด ตาก นครนายก นครปฐม นครพนม นครราชสีมา นครศรีธรรมราช นครสวรรค์ นนทบุรี นราธิวาส น่าน บึงกาฬ บุรีรัมย์ ปทุมธานี ประจวบคีรีขันธ์ ปราจีนบุรี ปัตตานี พระนครศรีอยุธยา พะเยา พังงา พัทลุง พิจิตร พิษณุโลก เพชรบุรี เพชรบูรณ์ แพร่ ภูเก็ต มหาสารคาม มุกดาหาร แม่ฮ่องสอน ยโสธร ยะลา ร้อยเอ็ด ระนอง ระยอง ราชบุรี ลพบุรี ลำปาง ลำพูน เลย ศรีสะเกษ สกลนคร สงขลา สตูล สมุทรปราการ สมุทรสงคราม สมุทรสาคร สระแก้ว สระบุรี สิงห์บุรี สุโขทัย สุพรรณบุรี สุราษฎร์ธานี สุรินทร์ หนองคาย หนองบัวลำภู อ่างทอง อำนาจเจริญ อุดรธานี อุตรดิตถ์ อุทัยธานี อุบลราชธานี'.split(' ');
+const BANKS = ['กสิกรไทย','ไทยพาณิชย์','กรุงเทพ','กรุงไทย','กรุงศรีอยุธยา','ทหารไทยธนชาต','ออมสิน','ธ.ก.ส.','อาคารสงเคราะห์','เกียรตินาคินภัทร','ซีไอเอ็มบีไทย','ทิสโก้','ยูโอบี','แลนด์ แอนด์ เฮ้าส์','อิสลามแห่งประเทศไทย'];
+
+const reg = document.getElementById('reg');
+const fill = (el, list, first) => [['', first], ...list.map(v => [v, v])]
+  .forEach(([v, t]) => el.add(new Option(t, v)));
+fill(reg.province, PROVINCES, '-- เลือก --');
+fill(reg.bank_name, BANKS, '-- ไม่ใช้ --');
+reg.occupation.onchange = () => otherBox.hidden = reg.occupation.value !== 'ว่างงาน/อื่นๆ';
+
+const digits = s => s.replace(/[\s-]/g, '');
+const isMobile = s => /^0[689][0-9]{8}$/.test(s);
+const show = (el, text, bad) => { el.textContent = text; el.className = 'msg' + (bad ? ' err' : ''); };
+
+function newCode() {
+  const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return Array.from(crypto.getRandomValues(new Uint8Array(10)), b => abc[b % 32]).join('');
+}
+async function sha256(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+}
+function errorText(e) {
+  const m = e.message || '';
+  const contact = '\nหากคิดว่าผิดพลาด ติดต่อ LINE @494dathj';
+  if (e.code === '23505') {
+    if (m.includes('full_name')) return 'ชื่อและนามสกุลนี้สมัครแล้ว' + contact;
+    if (m.includes('promptpay')) return 'พร้อมเพย์นี้ถูกใช้สมัครแล้ว' + contact;
+    if (m.includes('bank')) return 'บัญชีธนาคารนี้ถูกใช้สมัครแล้ว' + contact;
+    return 'เบอร์โทรนี้สมัครแล้ว' + contact;
+  }
+  return 'สมัครไม่สำเร็จ กรุณาตรวจข้อมูลแล้วลองใหม่' + contact;
+}
+
+let step = 0;
+const panels = reg.querySelectorAll('.step');
+function goTo(n) {
+  step = n;
+  panels.forEach((p, i) => p.hidden = i !== n);
+  document.querySelectorAll('.steps li').forEach((li, i) => li.className = i <= n ? 'on' : '');
+  back.hidden = n === 0;
+  next.textContent = n === 2 ? 'สมัคร' : 'ถัดไป';
+  show(regMsg, '');
+}
+back.onclick = () => goTo(step - 1);
+
+function read() {
+  const f = reg.elements;
+  return {
+    phone: digits(f.phone.value), pp: digits(f.promptpay_phone.value),
+    acct: digits(f.bank_account_no.value), bank: f.bank_name.value,
+    year: Number(f.year.value) - (f.era.value === 'be' ? 543 : 0), file: f.qr.files[0]
+  };
+}
+function check(n) {
+  const f = reg.elements, { phone, pp, acct, bank, year, file } = read();
+  if (n === 0) {
+    if (!f.first_name.value.trim() || !f.last_name.value.trim()) return 'กรุณากรอกชื่อและนามสกุล';
+    if (!isMobile(phone)) return 'เบอร์โทรไม่ถูกต้อง';
+    if (year < 1900 || year > new Date().getFullYear() - 18) return 'ปีเกิดไม่ถูกต้อง (ตรวจว่าเลือก พ.ศ./ค.ศ. ถูก และอายุ 18 ปีขึ้นไป)';
+    if (!f.province.value) return 'กรุณาเลือกจังหวัด';
+    if (!f.occupation.value) return 'กรุณาเลือกอาชีพ';
+  }
+  if (n === 1) {
+    if (pp && !isMobile(pp)) return 'พร้อมเพย์ต้องเป็นเบอร์โทรเท่านั้น';
+    if (!bank !== !acct) return 'กรุณากรอกทั้งธนาคารและเลขบัญชี';
+    if (acct && !/^[0-9]{10,15}$/.test(acct)) return 'เลขบัญชีต้องเป็นตัวเลข 10-15 หลัก';
+    if (!pp && !acct) return 'กรุณากรอกพร้อมเพย์หรือบัญชีธนาคารอย่างน้อย 1 แบบ';
+    if (file && (!['image/jpeg','image/png'].includes(file.type) || file.size > 2097152)) return 'รูป QR ต้องเป็น JPG/PNG ไม่เกิน 2 MB';
+  }
+  if (n === 2 && !(f.is_adult.checked && f.consent.checked)) return 'กรุณาติ๊กยืนยันทั้ง 2 ข้อ';
+  return '';
+}
+function fillSummary() {
+  const f = reg.elements, d = read();
+  const rows = [
+    ['ชื่อ', f.first_name.value.trim() + ' ' + f.last_name.value.trim()],
+    ['เบอร์โทร', d.phone],
+    ['ปีเกิด', f.era.selectedOptions[0].text + ' ' + f.year.value],
+    ['จังหวัด', f.province.value],
+    ['อาชีพ', (!otherBox.hidden && f.occupation_other.value.trim()) || f.occupation.value],
+    ['พร้อมเพย์', d.pp], ['บัญชี', d.acct && d.bank + ' ' + d.acct], ['รูป QR', d.file && d.file.name]
+  ];
+  summary.replaceChildren(...rows.filter(r => r[1]).flatMap(([k, v]) =>
+    [Object.assign(document.createElement('dt'), { textContent: k }),
+     Object.assign(document.createElement('dd'), { textContent: v })]));
+}
+
+reg.onsubmit = async ev => {
+  ev.preventDefault();
+  const bad = check(step);
+  if (bad) return show(regMsg, bad, true);
+  if (step < 2) {
+    if (step === 1) fillSummary();
+    return goTo(step + 1);
+  }
+  const f = reg.elements, msg = regMsg, btn = next;
+  const { phone, pp, acct, bank, year, file } = read();
+
+  btn.disabled = true;
+  show(msg, 'กำลังส่ง...');
+  try {
+    const code = newCode();
+    const qrPath = file ? crypto.randomUUID() + (file.type === 'image/png' ? '.png' : '.jpg') : null;
+    const res = await fetch(URL_BASE + '/rest/v1/respondents', {
+      method: 'POST',
+      headers: { ...HEADERS, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        first_name: f.first_name.value.trim(), last_name: f.last_name.value.trim(),
+        phone, birth_year: year, is_adult: f.is_adult.checked,
+        province: f.province.value, occupation: f.occupation.value,
+        occupation_other: otherBox.hidden ? null : f.occupation_other.value.trim() || null,
+        promptpay_phone: pp || null, bank_name: bank || null, bank_account_no: acct || null,
+        qr_path: qrPath, consent: f.consent.checked, delete_code_hash: await sha256(code)
+      })
+    });
+    if (!res.ok) {
+      const e = await res.json().catch(() => ({}));
+      console.error(e);
+      return show(msg, errorText(e), true);
+    }
+    document.getElementById('code').textContent = code;
+    regView.hidden = true;
+    swap.hidden = true;
+    done.hidden = false;
+    if (file) {
+      const up = await fetch(URL_BASE + '/storage/v1/object/qr-codes/' + qrPath, {
+        method: 'POST', headers: { ...HEADERS, 'Content-Type': file.type }, body: file
+      }).catch(() => null);
+      if (!up || !up.ok) qrMsg.textContent = 'สมัครแล้ว แต่อัปโหลดรูป QR ไม่สำเร็จ กรุณาส่งรูปทาง LINE @494dathj';
+    }
+  } catch (e) {
+    console.error(e);
+    show(msg, 'เชื่อมต่อไม่ได้ กรุณาลองใหม่', true);
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+del.onsubmit = async ev => {
+  ev.preventDefault();
+  if (!confirm('ยืนยันลบข้อมูลของคุณ? กู้คืนไม่ได้')) return;
+  try {
+    const res = await fetch(URL_BASE + '/rest/v1/rpc/delete_respondent', {
+      method: 'POST',
+      headers: { ...HEADERS, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_phone: digits(del.elements.phone.value), p_code: del.elements.code.value })
+    });
+    if (!res.ok) throw new Error(await res.text());
+    const ok = await res.json();
+    show(delMsg, ok ? 'ลบข้อมูลแล้ว' : 'เบอร์โทรหรือรหัสไม่ถูกต้อง', !ok);
+  } catch (e) {
+    console.error(e);
+    show(delMsg, 'ลบไม่สำเร็จ กรุณาลองใหม่', true);
+  }
+};
+
+swap.onclick = () => {
+  const toDelete = delView.hidden;
+  delView.hidden = !toDelete;
+  regView.hidden = toDelete;
+  swap.textContent = toDelete ? 'กลับไปสมัครสมาชิก' : 'ลบข้อมูลของฉัน';
+};
+copy.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(document.getElementById('code').textContent);
+    copy.textContent = 'คัดลอกแล้ว ✓';
+  } catch { copy.textContent = 'คัดลอกไม่ได้ กรุณาจดรหัสไว้'; }
+};
+</script>
+</body>
+</html>
